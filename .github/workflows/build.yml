@@ -1,0 +1,16 @@
+name: build
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyinstaller
+      - run: pyinstaller --noconfirm --onefile --windowed --name CS16_Demo_Loader cs16_loader.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CS16_Demo_Loader
+          path: dist/CS16_Demo_Loader.exe 
